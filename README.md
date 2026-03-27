@@ -49,3 +49,14 @@
 2. 导入数据库脚本：`db/create-database_mysql.sql` 与 `db/biz_mysql.sql`
 3. 配置 `me-web/src/main/resources/application-dev.yml`（数据库/Redis/邮件等）
 4. 在模块 `me-web` 目录下运行
+
+## 已支持的特性（重点）
+- Quartz 调度：包含调度器管理与持久化相关类，调度库在 `me-web` 模块中可配置启用（参见 `quartz` 目录与 `MeQuartzAutoConfiguration`）。
+- 操作日志（Operate Log）：基于切面采集请求/操作信息，提供默认的采集与处理实现（参见 `operatelog` 包中的切面与处理类）。
+- 大数据量 Excel 导出：基于 `easyexcel` 的流式导出/导入能力，含响应工具 `ExcelResponseUtils`，适用于较大数据量下载与分片导出场景。
+- 邮件发送：集成 Spring Mail + Freemarker 模板，示例邮件模板位于 `src/main/resources/template/email.ftl`，并封装了 `EmailService` 接口与默认实现 `DefaultEmailServiceImpl`。
+
+## 当前限制与安全注意事项
+- 接口权限：当前代码库中的 REST 接口 **未强制全局权限认证**（有鉴权类/注解存在，但默认使用情况需核验）。未做角色级别的权限认证。
+- Token 管理：已存在 `AuthToken` 与相关服务，但**未实现自动续期（token refresh）机制**；当前策略可能导致用户在 token 到期后需重新登录。
+- 默认配置风险：请不要把开发环境的明文配置（例如数据库密码、邮件账户）直接用于生产；建议使用 Jasypt 加密或环境变量注入敏感信息。
