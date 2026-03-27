@@ -1,0 +1,202 @@
+mhd:
+  login:
+    # 是否限制单用户登录
+    single-login: false
+    # 前端登陆加密公钥，此处用来做记录，不做任何处理
+    publicKey:
+    # 后端登陆密码私钥
+    privateKey:
+    # 数据库存储密码加密盐
+    salt: me-server
+    # 注册用户原始密码
+    resetPassword: 123456
+  jjwt:
+    # 前端登录请求头key
+    token-key: Authorization
+    # 令牌过期时间 此处单位/毫秒 ，默认4小时，可在此网站生成 https://www.convertworld.com/zh-hans/time/milliseconds.html
+    tokenExpireTime: 14400000
+    # 最少 88 位的令牌
+    base64-secret: mhd-interview-guide
+    # token 续期检查时间范围（单位毫秒），在token即将过期的一段时间内用户操作了，则给用户的token续期
+    detect:
+    # 续期时间范围，单位毫秒
+    renew:
+    # 放行路径
+    exclude-path-patterns:
+      - /api/auth/code
+      - /api/auth/login
+      - /api/auth/logout
+    # 拦截路径
+    include-path-patterns:
+      - /api/**
+  operate-log:
+    enable: true
+  captcha:
+    #  验证码类型配置 查看 EasyCaptchaTypeEnum 类
+    code-type: arithmetic
+    #  登录图形验证码有效时间/分钟
+    expiration: 2
+    #  验证码高度
+    width: 111
+    #  验证码宽度
+    height: 36
+    # 内容长度
+    length: 2
+    # 字体名称，为空则使用默认字体
+    font-name:
+    # 字体大小
+    font-size: 25
+
+
+server:
+  # 项目端口
+  port: 8001
+  # url上下文前缀
+  servlet:
+    context-path: /
+  # undertow 配置
+  undertow:
+    # 请求编码
+    url-charset: utf-8
+    # HTTP post内容的最大大小。当值为-1时，默认值为大小是无限的
+    max-http-post-size: -1
+    # 以下的配置会影响buffer,这些buffer会用于服务器连接的IO操作,有点类似netty的池化内存管理
+    # 每块buffer的空间大小,越小的空间被利用越充分
+    buffer-size: 512
+    # 是否分配的直接内存
+    direct-buffers: true
+    threads:
+      # 设置IO线程数, 它主要执行非阻塞的任务,它们会负责多个连接, 默认设置每个CPU核心一个线程
+      io: 8
+      # 阻塞任务线程池, 当执行类似servlet请求阻塞操作, undertow会从这个线程池中取得线程,它的值设置取决于系统的负载
+      worker: 256
+
+# 日志配置
+logging:
+  level:
+    com.mhd.interview: debug
+    org.springframework: warn
+    org.mybatis.spring.mapper: error
+  config: classpath:logback-spring.xml
+
+spring:
+  # 应用名
+  application:
+    name: mhd-interview-guide
+  # 当前环境配置
+  profiles:
+    active: dev
+  # 文件上传
+  servlet:
+    multipart:
+      # 开启文件上传
+      enabled: true
+      # 单个文件大小
+      max-file-size: 10MB
+      # 设置总上传的文件大小
+      max-request-size: 20MB
+  mvc:
+    # 设置静态资源路径 防止所有请求都去查静态资源
+    static-path-pattern: /static/**
+    # 请求时间格式化
+    format:
+      date-time: yyyy-MM-dd HH:mm:ss
+      date: dd/MM/yyyy
+    pathmatch:
+      # 旧项目可能使用 ant_path_matcher，建议使用 path_pattern_parser
+      # 区别1：path_pattern_parser 性能比原先高，预先将路径模式编译为 PathPattern 对象，请求时直接复用编译结果，无需重复解析
+      # 区别2：ant_path_matcher 对于末尾的/不区分，例如：/api/query与/api/query/都可以匹配，path_pattern_parser 严格区分
+      matching-strategy: path_pattern_parser
+  main:
+    # 允许循环依赖
+    allow-circular-references: true
+    # 关闭 banner
+    banner-mode: console
+  jackson:
+    # 响应时间格式化
+    date-format: yyyy-MM-dd HH:mm:ss
+    # 时区
+    time-zone: GMT+8
+    # 序列化配置（Java 对象 → JSON 字符串）
+    serialization:
+      # 关闭 JSON 格式化输出（紧凑格式）
+      indent_output: false
+      # 允许序列化空 Bean（无属性/无可序列化属性的对象）
+      fail_on_empty_beans: false
+    deserialization: # 反序列化配置（JSON 字符串 → Java 对象）
+      # 忽略 JSON 中存在、Java 对象中不存在的属性
+      fail_on_unknown_properties: false
+
+# MybatisPLus 配置
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/**/*.xml
+  # 实体扫描，多个 package 用逗号或者分号分隔
+  typeAliasesPackage: com.mhd.**.entity
+  configuration:
+    # 自动驼峰命名规则（camel case）映射
+    map-underscore-to-camel-case: true
+    # 更详细的日志输出 会有性能损耗 org.apache.ibatis.logging.stdout.StdOutImpl
+    # 关闭日志记录 (可单纯使用 p6spy 分析) org.apache.ibatis.logging.nologging.NoLoggingImpl
+    # 默认日志输出 org.apache.ibatis.logging.slf4j.Slf4jImpl
+    logImpl: org.apache.ibatis.logging.nologging.NoLoggingImpl
+  #    cache-enabled: false # 关闭缓存
+  #    call-setters-on-nulls: true # 若查询数据时字段值是 null 时，设置为 true 则显示当前字段名
+  #    jdbc-type-for-null: 'null' # 插入数据时，如果有字段为空设置 null
+  global-config:
+    # 关闭启动LOGO
+    banner: false
+    db-config:
+      # AUTO 自增 NONE 空 INPUT 用户输入 ASSIGN_ID 雪花 ASSIGN_UUID 唯一 UUID
+      id-type: auto
+#      logic-delete-field: deleted # 全局逻辑删除的实体字段名
+#      logic-delete-value: 1 # 逻辑已删除值（默认为 1）
+#      logic-not-delete-value: 0 # 逻辑未删除值（默认为 0)
+
+--- ######################################### Quartz 相关 #########################################
+# Quartz 配置项，对应 QuartzProperties 配置类
+# 禁用 Quartz，方式一：启动类添加 @SpringBootApplication(exclude = QuartzAutoConfiguration.class)
+# 禁用 Quartz，方式二：配置文件添加 spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.quartz.QuartzAutoConfiguration
+spring:
+  quartz:
+    auto-startup: false # 本地开发环境，尽量不要开启 Job。
+    scheduler-name: schedulerName # Scheduler 名字。默认为 schedulerName
+    job-store-type: jdbc # Job 存储器类型。默认为 memory 表示内存，可选 jdbc 使用数据库。
+    wait-for-jobs-to-complete-on-shutdown: true # 应用关闭时，是否等待定时任务执行完成。默认为 false ，建议设置为 true
+    properties: # 添加 Quartz Scheduler 附加属性，更多可以看 http://www.quartz-scheduler.org/documentation/2.4.0-SNAPSHOT/configuration.html 文档
+      org:
+        quartz:
+          # Scheduler 相关配置
+          scheduler:
+            instanceName: schedulerName
+            instanceId: AUTO # 自动生成 instance ID
+          # JobStore 相关配置
+          jobStore:
+            # JobStore 实现类。可见博客：https://blog.csdn.net/weixin_42458219/article/details/122247162
+            class: org.springframework.scheduling.quartz.LocalDataSourceJobStore
+            isClustered: false # 关闭集群模式
+            clusterCheckinInterval: 15000 # 集群检查频率，单位：毫秒。默认为 15000，即 15 秒
+            misfireThreshold: 60000 # misfire 阀值，单位：毫秒。
+          #            driverDelegateClass: org.quartz.impl.jdbcjobstore.PostgreSQLDelegate # 如果是 postgresql 数据库需要设置
+          # 线程池相关配置
+          threadPool:
+            threadCount: 25 # 线程池大小。默认为 10 。
+            threadPriority: 5 # 线程优先级
+            class: org.quartz.simpl.SimpleThreadPool # 线程池类型
+    jdbc: # 使用 JDBC 的 JobStore 的时候，JDBC 的配置
+      initialize-schema: never # 是否自动使用 SQL 初始化 Quartz 表结构。这里设置成 never ，我们手动创建表结构。
+
+--- ######################################### Freemarker 相关 #########################################
+spring:
+  freemarker:
+    enabled: true
+    template-loader-path: classpath:/templates/
+    suffix: .ftl
+    charset: UTF-8
+    check-template-location: false
+
+--- ######################################### Jasypt 相关 #########################################
+jasypt:
+  encryptor:
+    algorithm: PBEWithMD5AndDES
+    iv-generator-classname: org.jasypt.iv.NoIvGenerator
+    password: QSXRYJNF4510SDCC

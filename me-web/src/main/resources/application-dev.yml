@@ -1,0 +1,56 @@
+spring:
+  datasource:
+    name: test
+    # MySQL连接配置
+    url: jdbc:mysql://127.0.0.1:3306/mhd-interview-guide?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai
+    username: root
+    password: xxxxxxx
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    type: com.alibaba.druid.pool.DruidDataSource
+    druid:
+      initial-size: 10 # 初始连接数，建议设置为与最小空闲连接数相同
+      min-idle: 10 # 最小空闲连接数，保持足够的空闲连接以应对请求
+      max-active: 200 # 最大连接数，根据并发需求适当增加
+      max-wait: 60000 # 获取连接超时时间（毫秒），调整以满足响应时间要求
+      time-between-eviction-runs-millis: 60000 # 连接有效性检测间隔时间（毫秒），定期检查连接的健康状态
+      min-evictable-idle-time-millis: 300000 # 连接在池中最小生存时间（毫秒），确保连接在池中至少存在一段时间
+      test-while-idle: true # 指明连接是否被空闲连接回收器(如果有)进行检验.如果检测失败,则连接将被从池中去除
+      test-on-borrow: true # 指明是否在从池中取出连接前进行检验,如果检验失败, 则从池中去除连接并尝试取出另一个
+      test-on-return: false # 是否在归还到池中前进行检验
+      validation-query: SELECT 1 # 检测连接是否有效
+      poolPreparedStatements: true
+      maxOpenPreparedStatements: 20
+  # 对应 RedisProperties 类
+  data:
+    redis:
+      host: 127.0.0.1
+      port: 6379
+      password:  # Redis 服务器密码，默认为空。
+      database: 0 # Redis 数据库号，默认为 0 。
+      timeout: 3000 # Redis 连接超时时间，单位：毫秒。
+      # 对应 RedisProperties.lettuce 内部类
+      lettuce:
+        pool:
+          max-active: 8 # 连接池最大连接数，默认为 8 。使用负数表示没有限制。
+          max-idle: 8 # 默认连接数最小空闲的连接数，默认为 8 。使用负数表示没有限制。
+          min-idle: 2 # 默认连接池最小空闲的连接数，默认为 0 。允许设置 0 和 正数。
+          max-wait: 3000 # 连接池最大阻塞等待时间，单位：毫秒。默认为 -1 ，表示不限制。
+  mail:
+    host: smtp.qq.com #邮件服务器地址
+    port: 465 #端口号
+    username: xxxxxx
+    password: xxxxxxxx
+    default-encoding: UTF-8 #默认编码格式
+    properties:
+      mail:
+        smtp:
+          auth: true       # 设置邮件超时时间防止服务器阻塞
+          connectiontimeout: 10000   #设置连接超时时间
+          timeout: 10000
+          writetimeout: 10000
+          socketFactory:
+            class: javax.net.ssl.SSLSocketFactory
+            port: 465
+          starttls:
+            enable: true
+            required: true

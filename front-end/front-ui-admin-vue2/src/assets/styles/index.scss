@@ -1,0 +1,35 @@
+@import "./tailwind.css";
+@import "./element.scss";
+@import "./variables.module.scss";
+@import "./nprogress.scss";
+@import "./transition.scss";
+@import "./layout.scss";
+
+/* 设置 html、body 和 #app 元素的高度为视口的 100%，并移除默认的内边距和外边距 */
+html,
+body,
+#app {
+  height: 100%;
+  padding: 0;
+  margin: 0;
+}
+
+
+/* 为webkit浏览器设置纵向和横向滚动条宽度和高度 */
+::-webkit-scrollbar {
+  width: 6px; // 纵向滚动条宽度
+  height: 6px; // 纵向滚动条高度
+}
+/* 为滚动条轨道设置背景颜色 */
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+/* 为滚动条设置滑块颜色 */
+::-webkit-scrollbar-thumb {
+  background: #cdd0d6;
+  border-radius: 10px;
+}
+/* 悬浮在滑块上时为滑块设置背景颜色 */
+::-webkit-scrollbar-thumb:hover {
+  background: var(--me-theme-color);
+}

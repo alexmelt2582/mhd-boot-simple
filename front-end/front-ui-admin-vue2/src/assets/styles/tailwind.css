@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --me-theme-color: #409EFF; /* 主题色 */
+        --me-background-color: #FFFFFF; /* 背景色 */
+        --me-hover-background-color: #F5F7FA; /* 悬浮背景色 */
+        --me-active-background-color: #E4E7ED; /* 激活背景色 */
+        --me-text-color: #303133; /* 默认文本颜色 */
+        --me-active-text-color: #409EFF; /* 激活文本颜色 */
+        --me-hover-text-color: #606266; /* 悬浮文本颜色 */
+        --me-hint-color: #909399; /* 提示词颜色 */
+    }
+
+    .dark {
+        --me-theme-color: #409EFF;
+        --me-background-color: #1F1F1F;
+        --me-hover-background-color: #333333;
+        --me-active-background-color: #2B2B2B;
+        --me-text-color: #FFFFFF;
+        --me-active-text-color: #409EFF;
+        --me-hover-text-color: #A0A1A3;
+        --me-hint-color: #6A6C6E;
+    }
+}

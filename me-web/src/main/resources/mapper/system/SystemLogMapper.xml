@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mhd.interview.module.system.mapper.SystemLogMapper">
+
+    <resultMap id="BaseResultMap" type="com.mhd.interview.module.system.entity.SystemLog">
+        <id property="id" column="id"/>
+        <result property="userId" column="user_id"/>
+        <result property="operateDescription" column="operate_description"/>
+        <result property="operateType" column="operate_type"/>
+        <result property="operateModule" column="operate_module"/>
+        <result property="operateResult" column="operate_result"/>
+        <result property="requestMethod" column="request_method"/>
+        <result property="requestParams" column="request_params"/>
+        <result property="requestIp" column="request_ip"/>
+        <result property="requestAddress" column="request_address"/>
+        <result property="requestBrowser" column="request_browser"/>
+        <result property="requestResult" column="request_result"/>
+        <result property="duration" column="duration"/>
+        <result property="createTime" column="create_time"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id
+        ,user_id,operate_description,
+        operate_type,operate_module,operate_result,
+        request_method,request_params,request_ip,
+        request_address,request_browser,request_result,
+        duration,create_time,operate_exception_detail
+    </sql>
+</mapper>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mhd.interview.module.system.mapper.SystemRoleMapper">
+
+    <resultMap id="BaseResultMap" type="com.mhd.interview.module.system.entity.SystemRole">
+        <id property="id" column="id"/>
+        <result property="name" column="name"/>
+        <result property="creator" column="creator"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updater" column="updater"/>
+        <result property="updateTime" column="update_time"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id
+        ,name,
+        creator,create_time,updater,
+        update_time
+    </sql>
+</mapper>
